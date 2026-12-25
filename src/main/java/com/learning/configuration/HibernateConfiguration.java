@@ -1,0 +1,41 @@
+package com.learning.configuration;
+import org.hibernate.boot.Metadata;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+import org.hibernate.cfg.Environment;
+
+import java.util.Properties;
+
+import org.hibernate.SessionFactory;
+
+
+public class HibernateConfiguration {
+	
+	public static SessionFactory getSessionFactory() {
+		
+		Properties hibernateProperties = new Properties();
+		
+		 hibernateProperties.put(Environment.DIALECT,"org.hibernate.dialect.MySQLDialect");
+		 hibernateProperties.put(Environment.JAKARTA_JDBC_URL,"jdbc:mysql://localhost:3306/ducat");
+		 hibernateProperties.put(Environment.JAKARTA_JDBC_USER,"root");
+		 hibernateProperties.put(Environment.JAKARTA_JDBC_PASSWORD,"root");
+		 hibernateProperties.put(Environment.HBM2DDL_AUTO,"update");
+		 hibernateProperties.put(Environment.SHOW_SQL,"true");
+		 hibernateProperties.put(Environment.FORMAT_SQL,"true");
+		
+		
+		StandardServiceRegistry ssr = new StandardServiceRegistryBuilder().applySettings(hibernateProperties).build();
+		Metadata metadata = new MetadataSources(ssr).addAnnotatedClasses( com.learning.entity.Employee.class).getMetadataBuilder().build();
+		SessionFactory factory = metadata.buildSessionFactory();
+		
+		return factory;
+		
+		
+		//return  new  MetadataSources(new StandardServiceRegistryBuilder().configure("hibernate.cfg.xml").build()).getMetadataBuilder().build().buildSessionFactory();
+		
+		
+		
+	}
+
+}

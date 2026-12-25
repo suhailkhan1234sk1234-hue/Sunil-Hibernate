@@ -1,9 +1,18 @@
 package com.learning.entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity( name ="hclemp")
 public class Employee {
-	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	private String name, gender;
+	@Column(name = "emp_sql")
 	private int salary;
 	
 	
@@ -13,9 +22,10 @@ public class Employee {
 	}
 
 
-	public Employee(int id, String name, String gender, int salary) {
-		super();
-		this.id = id;
+	public Employee( String name, String gender, int salary) {
+		//super();
+		//this.id = id;
+		//this.id = id;
 		this.name = name;
 		this.gender = gender;
 		this.salary = salary;
